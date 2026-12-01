@@ -2,9 +2,9 @@
    login.js — Página de inicio de sesión (index.html)
    ========================================================== */
 
-const formLogin = document.getElementById('form-login');
-const mensaje = document.getElementById('mensaje');
-const botonSalir = document.getElementById('boton-salir');
+let formLogin = document.getElementById('form-login');
+let mensaje = document.getElementById('mensaje');
+let botonSalir = document.getElementById('boton-salir');
 
 // Muestra que hay una sesión abierta.
 // En el siguiente sprint, aquí se redirigirá a la página del calendario
@@ -17,11 +17,11 @@ function mostrarSesionIniciada(usuario) {
 }
 
 // Si ya había una sesión abierta en esta pestaña, la mostramos
-const usuarioConectado = usuarioActual();
+let usuarioConectado = usuarioActual();
 if (usuarioConectado) mostrarSesionIniciada(usuarioConectado);
 
 // Si venimos de registrarnos, avisamos y dejamos el email ya escrito
-const emailRegistrado = sessionStorage.getItem(CLAVE_AVISO_REGISTRO);
+let emailRegistrado = sessionStorage.getItem(CLAVE_AVISO_REGISTRO);
 if (emailRegistrado && !usuarioConectado) {
   sessionStorage.removeItem(CLAVE_AVISO_REGISTRO);
   formLogin.elements.email.value = emailRegistrado;
@@ -32,15 +32,15 @@ if (emailRegistrado && !usuarioConectado) {
 formLogin.addEventListener('submit', evento => {
   evento.preventDefault();   // evita que el formulario recargue la página
 
-  const email = formLogin.elements.email.value.trim();
-  const password = formLogin.elements.password.value;
+  let email = formLogin.elements.email.value.trim();
+  let password = formLogin.elements.password.value;
 
   if (!email || !password) {
     mensaje.textContent = 'Introduce tu email y tu contraseña.';
     return;
   }
 
-  const usuario = iniciarSesion(email, password);
+  let usuario = iniciarSesion(email, password);
   if (!usuario) {
     mensaje.textContent = 'Email o contraseña incorrectos.';
     formLogin.elements.password.value = '';

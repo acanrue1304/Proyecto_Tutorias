@@ -11,9 +11,9 @@
    que es independiente para cada pestaña del navegador.
    ========================================================== */
 
-const CLAVE_USUARIOS = 'tutorias.usuarios';
-const CLAVE_SESION = 'tutorias.sesion';
-const CLAVE_AVISO_REGISTRO = 'tutorias.avisoRegistro';
+let CLAVE_USUARIOS = 'tutorias.usuarios';
+let CLAVE_SESION = 'tutorias.sesion';
+let CLAVE_AVISO_REGISTRO = 'tutorias.avisoRegistro';
 
 /* ---------- Lectura y escritura ---------- */
 
@@ -47,9 +47,9 @@ function buscarUsuarioPorId(id) {
 
 // Devuelve { ok: true, usuario } o { ok: false, error: 'texto del error' }
 function registrarUsuario(datos) {
-  const nombre = (datos.nombre || '').trim();
-  const email = (datos.email || '').trim().toLowerCase();
-  const password = datos.password || '';
+  let nombre = (datos.nombre || '').trim();
+  let email = (datos.email || '').trim().toLowerCase();
+  let password = datos.password || '';
 
   if (!nombre || !email || !password) {
     return { ok: false, error: 'Rellena todos los campos.' };
@@ -67,8 +67,8 @@ function registrarUsuario(datos) {
     return { ok: false, error: 'Ya existe una cuenta con ese email.' };
   }
 
-  const usuario = { id: generarId(), nombre, email, password, rol: datos.rol };
-  const usuarios = obtenerUsuarios();
+  let usuario = { id: generarId(), nombre, email, password, rol: datos.rol };
+  let usuarios = obtenerUsuarios();
   usuarios.push(usuario);
   guardarUsuarios(usuarios);
   return { ok: true, usuario };
@@ -78,7 +78,7 @@ function registrarUsuario(datos) {
 
 // Devuelve el usuario si el email y la contraseña son correctos, o null
 function iniciarSesion(email, password) {
-  const usuario = buscarUsuarioPorEmail(email);
+  let usuario = buscarUsuarioPorEmail(email);
   if (!usuario || usuario.password !== password) return null;
   sessionStorage.setItem(CLAVE_SESION, usuario.id);
   return usuario;

@@ -2,21 +2,21 @@
    registro.js — Página de registro de nuevos usuarios
    ========================================================== */
 
-const formRegistro = document.getElementById('form-registro');
-const mensaje = document.getElementById('mensaje');
+let formRegistro = document.getElementById('form-registro');
+let mensaje = document.getElementById('mensaje');
 
 formRegistro.addEventListener('submit', evento => {
   evento.preventDefault();   // evita que el formulario recargue la página
-  const campos = formRegistro.elements;
+  let campos = formRegistro.elements;
 
   if (campos.password.value !== campos.confirmar.value) {
     mensaje.textContent = 'Las contraseñas no coinciden.';
     return;
   }
 
-  const rolElegido = formRegistro.querySelector('input[name="rol"]:checked');
+  let rolElegido = formRegistro.querySelector('input[name="rol"]:checked');
 
-  const resultado = registrarUsuario({
+  let resultado = registrarUsuario({
     nombre: campos.nombre.value,
     email: campos.email.value,
     password: campos.password.value,
