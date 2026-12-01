@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta · Tutorías</title>
+</head>
+<body>
+  <main>
+    <h1>Crear cuenta</h1>
+
+    <form id="form-registro" novalidate>
+      <fieldset>
+        <legend>Tipo de usuario</legend>
+        <label>
+          <input type="radio" name="rol" value="estudiante" checked> Estudiante
+        </label>
+        <label>
+          <input type="radio" name="rol" value="maestro"> Maestro
+        </label>
+      </fieldset>
+
+      <p>
+        <label for="nombre">Nombre completo</label><br>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+      </p>
+
+      <p>
+        <label for="email">Email</label><br>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </p>
+
+      <p>
+        <label for="password">Contraseña (mínimo 6 caracteres)</label><br>
+        <input type="password" id="password" name="password" autocomplete="new-password" minlength="6" required>
+      </p>
+
+      <p>
+        <label for="confirmar">Repite la contraseña</label><br>
+        <input type="password" id="confirmar" name="confirmar" autocomplete="new-password" required>
+      </p>
+
+      <button type="submit">Crear cuenta</button>
+    </form>
+
+    <p id="mensaje" role="alert"></p>
+
+    <p>¿Ya tienes cuenta? <a href="index.html">Inicia sesión</a></p>
+  </main>
+
+  <script src="js/usuarios.js"></script>
+  <script src="js/registro.js"></script>
+</body>
+</html>
