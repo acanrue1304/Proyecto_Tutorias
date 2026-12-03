@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis tutorías · Tutorías</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/horarios.css">
+  <link rel="stylesheet" href="css/tabla-horario.css">
+</head>
+<body>
+  <main class="pagina-horario">
+    <h1>Mis tutorías</h1>
+    <p class="subtitulo" id="saludo">Este es tu horario semanal de tutorías.</p>
+
+    <!-- ===== Calendario semanal ===== -->
+    <section aria-labelledby="titulo-calendario">
+      <h2 id="titulo-calendario">Calendario semanal</h2>
+
+      <p class="leyenda">
+        <span class="muestra"></span> Casilla con horario publicado
+      </p>
+      <p class="ayuda-calendario">
+        Pulsa una casilla vacía para añadir una tutoría o una casilla con tutoría para modificarla.
+      </p>
+
+      <!-- Se muestra solo cuando todavía no hay tutorías publicadas -->
+      <p id="sin-tutorias" class="sin-tutorias" hidden>
+        Todavía no has publicado ninguna tutoría. Pulsa una casilla del calendario para añadir la primera.
+      </p>
+
+      <!-- El contenedor permite desplazar la tabla en horizontal en pantallas pequeñas -->
+      <div class="contenedor-tabla">
+        <table class="tabla-horario">
+          <caption>Horario semanal de tutorías</caption>
+          <thead>
+            <tr>
+              <th scope="col">Hora</th>
+              <th scope="col">Lunes</th>
+              <th scope="col">Martes</th>
+              <th scope="col">Miércoles</th>
+              <th scope="col">Jueves</th>
+              <th scope="col">Viernes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">08:30 - 09:30</th>
+              <td data-dia="Lunes" data-inicio="08:30"></td>
+              <td data-dia="Martes" data-inicio="08:30"></td>
+              <td data-dia="Miércoles" data-inicio="08:30"></td>
+              <td data-dia="Jueves" data-inicio="08:30"></td>
+              <td data-dia="Viernes" data-inicio="08:30"></td>
+            </tr>
+            <tr>
+              <th scope="row">09:30 - 10:30</th>
+              <td data-dia="Lunes" data-inicio="09:30"></td>
+              <td data-dia="Martes" data-inicio="09:30"></td>
+              <td data-dia="Miércoles" data-inicio="09:30"></td>
+              <td data-dia="Jueves" data-inicio="09:30"></td>
+              <td data-dia="Viernes" data-inicio="09:30"></td>
+            </tr>
+            <tr>
+              <th scope="row">10:30 - 11:30</th>
+              <td data-dia="Lunes" data-inicio="10:30"></td>
+              <td data-dia="Martes" data-inicio="10:30"></td>
+              <td data-dia="Miércoles" data-inicio="10:30"></td>
+              <td data-dia="Jueves" data-inicio="10:30"></td>
+              <td data-dia="Viernes" data-inicio="10:30"></td>
+            </tr>
+            <tr>
+              <th scope="row">12:00 - 13:00</th>
+              <td data-dia="Lunes" data-inicio="12:00"></td>
+              <td data-dia="Martes" data-inicio="12:00"></td>
+              <td data-dia="Miércoles" data-inicio="12:00"></td>
+              <td data-dia="Jueves" data-inicio="12:00"></td>
+              <td data-dia="Viernes" data-inicio="12:00"></td>
+            </tr>
+            <tr>
+              <th scope="row">13:00 - 14:00</th>
+              <td data-dia="Lunes" data-inicio="13:00"></td>
+              <td data-dia="Martes" data-inicio="13:00"></td>
+              <td data-dia="Miércoles" data-inicio="13:00"></td>
+              <td data-dia="Jueves" data-inicio="13:00"></td>
+              <td data-dia="Viernes" data-inicio="13:00"></td>
+            </tr>
+            <tr>
+              <th scope="row">14:00 - 15:00</th>
+              <td data-dia="Lunes" data-inicio="14:00"></td>
+              <td data-dia="Martes" data-inicio="14:00"></td>
+              <td data-dia="Miércoles" data-inicio="14:00"></td>
+              <td data-dia="Jueves" data-inicio="14:00"></td>
+              <td data-dia="Viernes" data-inicio="14:00"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Aviso al volver del formulario (tutoría publicada o actualizada) -->
+    <p id="mensaje" role="status"></p>
+
+    <button type="button" id="boton-salir">Cerrar sesión</button>
+  </main>
+
+  <script src="js/usuarios.js"></script>
+  <script src="js/horarios.js"></script>
+  <script src="js/calendario-maestro.js"></script>
+</body>
+</html>
