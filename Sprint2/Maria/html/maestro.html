@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publicar horario · Tutorías</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/horarios.css">
+</head>
+<body>
+  <main>
+    <h1>Publicar horario disponible</h1>
+    <p class="subtitulo">Elige el día y la franja horaria en la que estarás disponible para tutorías.</p>
+
+    <form id="form-horario" novalidate>
+      <fieldset>
+        <legend>Día de la semana</legend>
+        <div class="dias">
+          <input type="radio" id="dia-lunes" name="dia" value="Lunes">
+          <label for="dia-lunes">Lunes</label>
+
+          <input type="radio" id="dia-martes" name="dia" value="Martes">
+          <label for="dia-martes">Martes</label>
+
+          <input type="radio" id="dia-miercoles" name="dia" value="Miércoles">
+          <label for="dia-miercoles">Miércoles</label>
+
+          <input type="radio" id="dia-jueves" name="dia" value="Jueves">
+          <label for="dia-jueves">Jueves</label>
+
+          <input type="radio" id="dia-viernes" name="dia" value="Viernes">
+          <label for="dia-viernes">Viernes</label>
+        </div>
+      </fieldset>
+
+      <div class="horas">
+        <p>
+          <label for="hora-inicio">Hora de inicio</label>
+          <select id="hora-inicio" name="horaInicio" required>
+            <option value="">Selecciona</option>
+            <option value="08:30">08:30</option>
+            <option value="09:30">09:30</option>
+            <option value="10:30">10:30</option>
+            <option value="12:00">12:00</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+          </select>
+        </p>
+        <p>
+          <label for="hora-fin">Hora de finalización</label>
+          <select id="hora-fin" name="horaFin" required>
+            <option value="">Selecciona</option>
+            <option value="09:30">09:30</option>
+            <option value="10:30">10:30</option>
+            <option value="11:30">11:30</option>
+            <option value="13:00">13:00</option>
+            <option value="14:00">14:00</option>
+            <option value="15:00">15:00</option>
+          </select>
+        </p>
+      </div>
+
+      <p class="ayuda">
+        Tutorías de 1 hora, entre las 08:30 y las 15:00.
+        No hay tutorías de 11:30 a 12:00.
+      </p>
+
+      <button type="submit">Publicar horario</button>
+    </form>
+
+    <p id="mensaje" role="alert"></p>
+
+    <button type="button" id="boton-salir">Cerrar sesión</button>
+  </main>
+
+  <script src="js/usuarios.js"></script>
+  <script src="js/horarios.js"></script>
+  <script src="js/publicar-horario.js"></script>
+</body>
+</html>

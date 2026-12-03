@@ -1,0 +1,140 @@
+/* ==========================================================
+   horarios.css — Estilos de la página de publicar horarios
+   (se carga después de estilos.css y reutiliza sus variables)
+   ========================================================== */
+
+main {
+    max-width: 520px;
+}
+
+.subtitulo {
+    margin: -14px 0 26px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--secundario);
+}
+
+/* ---------- Selector de días ---------- */
+
+.dias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+/* El radio real se oculta; la etiqueta funciona como botón */
+.dias input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dias label {
+    flex: 1 1 90px;
+    margin: 0;
+    padding: 11px 8px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.dias label:hover {
+    border-color: var(--principal);
+    background: #eff6ff;
+}
+
+.dias input[type="radio"]:checked+label {
+    color: #fff;
+    background: linear-gradient(135deg, #60a5fa, #2563eb);
+    border-color: transparent;
+    box-shadow: 0 6px 14px rgba(59, 130, 246, .25);
+}
+
+.dias input[type="radio"]:focus-visible+label {
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, .25);
+}
+
+/* ---------- Campos de hora ---------- */
+
+.horas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+select {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: .25s;
+    cursor: pointer;
+}
+
+select:focus {
+    background: white;
+    border-color: var(--principal);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, .12);
+}
+
+/* ---------- Texto de ayuda ---------- */
+
+form p.ayuda {
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #1e3a8a;
+    background: #eff6ff;
+    border: 1px solid var(--borde);
+    border-radius: 11px;
+}
+
+/* ---------- Campos con error ---------- */
+
+.campo-error,
+fieldset.campo-error {
+    border-color: #ef4444 !important;
+    background: #fef2f2;
+}
+
+/* ---------- Mensajes ---------- */
+
+#mensaje.error {
+    padding: 12px 14px;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 11px;
+}
+
+#mensaje.exito {
+    padding: 12px 14px;
+    color: #166534;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 11px;
+}
+
+/* ---------- Adaptación a pantallas pequeñas ---------- */
+
+@media (max-width: 480px) {
+    .horas {
+        grid-template-columns: 1fr;
+    }
+
+    .dias label {
+        flex: 1 1 45%;
+    }
+}
