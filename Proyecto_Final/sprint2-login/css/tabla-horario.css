@@ -1,0 +1,238 @@
+/* ==========================================================
+   tabla-horario.css — Calendario semanal del maestro (maestro.html)
+   (se carga después de estilos.css y horarios.css)
+   ========================================================== */
+
+/* La tarjeta es más ancha que en el login para que quepa la tabla */
+main.pagina-horario {
+    max-width: 960px;
+}
+
+/* Título del calendario */
+.pagina-horario h2 {
+    margin-bottom: 18px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+/* ---------- Leyenda ---------- */
+
+.leyenda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: var(--secundario);
+}
+
+.leyenda .muestra {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    background: #dbeafe;
+    border: 2px solid var(--principal);
+}
+
+/* ---------- Contenedor (scroll horizontal en móvil) ---------- */
+
+.contenedor-tabla {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+}
+
+/* ---------- Tabla ---------- */
+
+.tabla-horario {
+    width: 100%;
+    min-width: 600px;          /* por debajo de este ancho aparece el scroll */
+    border-collapse: collapse;
+    table-layout: fixed;       /* todas las columnas de días con el mismo ancho */
+    font-size: 14px;
+}
+
+/* El título de la tabla solo lo leen los lectores de pantalla */
+.tabla-horario caption {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.tabla-horario th,
+.tabla-horario td {
+    padding: 12px 10px;
+    border: 1px solid var(--borde);
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* ---------- Cabeceras ---------- */
+
+/* Cabecera de los días */
+.tabla-horario thead th {
+    color: #fff;
+    font-weight: 700;
+    background: var(--principal);
+    border-color: #60a5fa;
+}
+
+/* Cabecera de las horas (primera columna) */
+.tabla-horario tbody th {
+    width: 120px;
+    font-weight: 600;
+    color: #1e3a8a;
+    background: #eff6ff;
+    white-space: nowrap;
+}
+
+.tabla-horario thead th:first-child {
+    width: 120px;
+}
+
+/* La columna de horas se queda fija al desplazar la tabla en móvil */
+.tabla-horario th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+}
+
+/* ---------- Celdas ---------- */
+
+.tabla-horario td {
+    height: 64px;
+    color: var(--secundario);
+    background: #fff;
+}
+
+/* Filas alternas para leer mejor cada franja */
+.tabla-horario tbody tr:nth-child(even) td {
+    background: #f8fafc;
+}
+
+/* Casillas con horario publicado */
+.tabla-horario td.con-horario,
+.tabla-horario tbody tr:nth-child(even) td.con-horario {
+    color: #1e3a8a;
+    font-weight: 600;
+    background: #dbeafe;
+    box-shadow: inset 0 0 0 2px var(--principal);
+}
+
+/* Texto de la tutoría dentro de la casilla */
+.tabla-horario td.con-horario span {
+    display: block;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Horas de inicio y fin debajo de "Tutoría" */
+.tabla-horario td.con-horario .horas-tutoria {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--principal-hover);
+}
+
+/* ---------- Casillas que se pueden pulsar ---------- */
+
+.tabla-horario td {
+    cursor: pointer;
+    transition: background .2s, box-shadow .2s;
+}
+
+/* Casilla vacía al pasar el ratón: aparece un "+" */
+.tabla-horario td:not(.con-horario):hover {
+    background: #eff6ff;
+}
+
+.tabla-horario td:not(.con-horario):hover::after {
+    content: '+';
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--principal);
+}
+
+/* Casilla con tutoría al pasar el ratón */
+.tabla-horario td.con-horario:hover {
+    background: #bfdbfe;
+}
+
+/* Foco con el teclado */
+.tabla-horario td:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: -3px;
+}
+
+.ayuda-calendario {
+    margin: -8px 0 16px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--secundario);
+}
+
+/* ---------- Aviso cuando no hay tutorías ---------- */
+
+.sin-tutorias {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    text-align: center;
+    font-size: 14px;
+    color: #1e3a8a;
+    background: #eff6ff;
+    border: 1px dashed #93c5fd;
+    border-radius: 11px;
+}
+
+/* ---------- Aviso al volver del formulario ---------- */
+
+.pagina-horario #mensaje {
+    margin-top: 20px;
+}
+
+.pagina-horario #mensaje:empty {
+    display: none;
+}
+
+/* ---------- Botón de cerrar sesión ---------- */
+
+#boton-salir {
+    display: block;
+    max-width: 260px;
+    margin: 32px auto 0;
+}
+
+/* ---------- Adaptación a pantallas pequeñas ---------- */
+
+@media (max-width: 480px) {
+    main.pagina-horario {
+        padding: 26px 14px;
+    }
+
+    .tabla-horario {
+        font-size: 13px;
+    }
+
+    .tabla-horario th,
+    .tabla-horario td {
+        padding: 10px 6px;
+    }
+
+    /* En móvil la franja se parte en dos líneas para ocupar menos */
+    .tabla-horario tbody th,
+    .tabla-horario thead th:first-child {
+        width: 72px;
+        white-space: normal;
+    }
+
+    #boton-salir {
+        max-width: none;
+    }
+}
